@@ -1,0 +1,205 @@
+{
+  "id": "dsa-03-valid-parentheses",
+  "title": "Valid Parentheses in Java: why a stack (LeetCode 20)",
+  "problem": {
+    "name": "Valid Parentheses",
+    "sheet": "LeetCode (problem 20)",
+    "step": "LeetCode 20",
+    "statement": "Given a string of brackets, return true if every bracket is closed by the right type, in the right order.",
+    "examples": ["()[]{} -> true", "(] -> false", "([)] -> false"],
+    "source": "https://leetcode.com/problems/valid-parentheses/"
+  },
+  "metadata": {
+    "title": "Valid Parentheses in Java: why you need a stack (LeetCode 20)",
+    "description": "Counting brackets is not enough, because order matters. We see why counting fails, then solve it with a stack: push the closer you expect, and pop to check each closer. We write the Java solution line by line and test it.\n\nProblem: Valid Parentheses, LeetCode 20. https://leetcode.com/problems/valid-parentheses/\n\nThe narration is an AI-generated voice.",
+    "tags": ["java", "leetcode", "stack", "valid parentheses", "coding interview", "data structures"]
+  },
+  "thumbnail": {
+    "big": ["VALID", "BRACKETS"],
+    "sub": "Last in, first out",
+    "code": ["push(')')", "pop() != c"]
+  },
+  "code": {
+    "language": "java",
+    "file": "Solution.java",
+    "lines": [
+      "import java.util.ArrayDeque;",
+      "class Solution {",
+      "    public boolean isValid(String s) {",
+      "        ArrayDeque<Character> stack = new ArrayDeque<>();",
+      "        for (char c : s.toCharArray()) {",
+      "            if (c == '(') stack.push(')');",
+      "            else if (c == '[') stack.push(']');",
+      "            else if (c == '{') stack.push('}');",
+      "            else if (stack.isEmpty()) return false;",
+      "            else if (stack.pop() != c) return false;",
+      "        }",
+      "        return stack.isEmpty();",
+      "    }",
+      "}"
+    ]
+  },
+  "voice": { "name": "am_michael", "speed": 1.1 },
+  "sections": [
+    {
+      "kind": "concept",
+      "title": "The idea",
+      "segments": [
+        {
+          "id": "c01",
+          "text": "This question shows up in almost every first coding interview. You get a string of brackets. Does every opening bracket get closed by the right type, in the right order? Most students fail it for one reason: they count the brackets, and counting cannot see the order.",
+          "visual": { "type": "title", "title": "Valid Parentheses", "sub": "LeetCode problem 20" }
+        },
+        {
+          "id": "c02",
+          "text": "Take the input open parenthesis, open square, close parenthesis, close square. There are two openers and two closers, so the counts match. A counting solution says yes. But the closers are crossed. The square bracket opened last, so it must close first. The real answer is false.",
+          "visual": { "type": "bullets", "heading": "Where counting fails", "items": ["Input: ([)]", "Two openers, two closers: counts match", "But the order is crossed: answer is false"] }
+        },
+        {
+          "id": "c03",
+          "text": "The fix is a stack. Think of a stack of plates. You put a new plate on top, and you can only take the top plate off. The last thing in is the first thing out. That is exactly the rule for brackets: the most recent opener must close first.",
+          "visual": { "type": "bullets", "heading": "A stack of plates", "items": ["Push: put an item on top", "Pop: take the top item off", "Last in, first out"] }
+        },
+        {
+          "id": "c04",
+          "text": "Here is the walk for the crossed input. The first opener pushes its closer, a closing parenthesis. The second opener pushes a closing square bracket on top of it. Then a closing parenthesis arrives, but the top is a closing square bracket. They do not match, so the answer is false.",
+          "visual": { "type": "table", "headers": ["char", "action", "stack, top first"], "rows": [["(", "push )", ")"], ["[", "push ]", "] )"], [")", "top is ], not )", "] )"]] }
+        },
+        {
+          "id": "c05",
+          "text": "Here is the rule for each character. If it is an opener, push the closer you expect. If it is a closer, it must match the top of the stack, or the answer is false. At the end, the stack must be empty, because every opener needs a closer.",
+          "visual": { "type": "bullets", "heading": "The rule", "items": ["Opener: push its closer", "Closer: must match the top", "End: stack must be empty"] }
+        },
+        {
+          "id": "c06",
+          "text": "Three edge cases. An empty string is valid, because nothing is open. A closer with nothing open is false, for example a closing parenthesis first. And any opener still on the stack at the end is also false, because it never got closed.",
+          "visual": { "type": "bullets", "heading": "Three edge cases", "items": ["Empty string: valid", "Closer with nothing open: false", "Opener left at the end: false"] }
+        },
+        {
+          "id": "c07",
+          "text": "The plan: walk the string from left to right. Push the expected closer for each opener. For each closer, check the stack, pop, and compare. At the end, return whether the stack is empty. Next, we write the Java line by line, and I explain what each line does and why it is there.",
+          "visual": { "type": "bullets", "heading": "The plan", "items": ["Walk left to right", "Openers push their closer", "Closers pop and compare", "Return: is the stack empty?"] }
+        }
+      ]
+    },
+    {
+      "kind": "solve",
+      "title": "Writing the solution",
+      "segments": [
+        {
+          "id": "s01",
+          "codeLine": 1,
+          "showUpTo": 2,
+          "text": "We start with the import. ArrayDeque is Java's double-ended queue, and we use it as a stack, with push and pop. Then class Solution, the wrapper that LeetCode expects."
+        },
+        {
+          "id": "s02",
+          "codeLine": 3,
+          "text": "The method header. It takes the string s, and returns a boolean, true or false. public means LeetCode can call it, and this is the method it runs."
+        },
+        {
+          "id": "s03",
+          "codeLine": 4,
+          "text": "stack starts empty. We will push expected closers onto it. The angle brackets say the stack holds Character values, one character each."
+        },
+        {
+          "id": "s04",
+          "codeLine": 5,
+          "text": "The for loop reads every character in order. toCharArray turns the string into characters, so c is one character at a time. Order matters, so we read from left to right."
+        },
+        {
+          "id": "s05",
+          "codeLine": 6,
+          "text": "If c is an opening parenthesis, we push its closer, the closing parenthesis. We push the closer, not the opener, because the closer is what we will need to see next. Later, a closer only has to be compared with the top of the stack, which is one quick step."
+        },
+        {
+          "id": "s06",
+          "codeLine": 7,
+          "text": "Same for the square bracket: push the closing square bracket. Each opener puts its closer on top, so the top of the stack is always the closer that must come next."
+        },
+        {
+          "id": "s07",
+          "codeLine": 8,
+          "text": "Same for curly braces. The else if chain runs only one branch per character, because each character is one kind of bracket."
+        },
+        {
+          "id": "s08",
+          "codeLine": 9,
+          "text": "Now a closer. If the stack is empty, nothing is open to match, so the answer is false. This covers input that starts with a closer."
+        },
+        {
+          "id": "s09",
+          "codeLine": 10,
+          "showUpTo": 11,
+          "text": "Otherwise, pop the top and compare it with c. If they differ, the brackets are the wrong type or crossed, so we return false. The closing brace on line eleven ends the loop."
+        },
+        {
+          "id": "s10",
+          "codeLine": 12,
+          "showUpTo": 14,
+          "text": "After the loop, return whether the stack is empty. Any opener left over was never closed, so the answer is false. The last lines close the method and the class."
+        },
+        {
+          "id": "s11",
+          "codeLine": 12,
+          "showUpTo": 14,
+          "text": "Dry run on the crossed input. The first character is an opener, so we push its closer. The stack holds one closing parenthesis.",
+          "visual": { "type": "table", "headers": ["char", "action", "stack, top first"], "rows": [["(", "push )", ")"]] }
+        },
+        {
+          "id": "s12",
+          "codeLine": 12,
+          "showUpTo": 14,
+          "text": "The second character is also an opener, so we push a closing square bracket. It goes on top. The stack now reads square, then parenthesis, from the top down.",
+          "visual": { "type": "table", "headers": ["char", "action", "stack, top first"], "rows": [["(", "push )", ")"], ["[", "push ]", "] )"]] }
+        },
+        {
+          "id": "s13",
+          "codeLine": 12,
+          "showUpTo": 14,
+          "text": "The third character is a closing parenthesis. The top is a closing square bracket, which does not match. So we return false, and the last character is never read.",
+          "visual": { "type": "table", "headers": ["char", "action", "stack, top first"], "rows": [["(", "push )", ")"], ["[", "push ]", "] )"], [")", "top is ], not )", "] )"]] }
+        },
+        {
+          "id": "s14",
+          "codeLine": 12,
+          "showUpTo": 14,
+          "text": "Now we test. The first input is valid, so true. The second has the wrong closer, so false. The third has crossed brackets, so false too. Crossed brackets are the case that counting missed. If a test fails in your own code, look at the first mismatch first, because that is usually where the bug is.",
+          "visual": { "type": "asserts", "checks": [
+            { "expr": "isValid(\"()[]{}\")", "want": "true" },
+            { "expr": "isValid(\"(]\")", "want": "false" },
+            { "expr": "isValid(\"([)]\")", "want": "false" }
+          ] }
+        },
+        {
+          "id": "s15",
+          "codeLine": 12,
+          "showUpTo": 14,
+          "text": "Complexity. One pass over the string, and each push or pop is one step, so the time is order n. The stack can hold up to n closers, so the space is also order n.",
+          "visual": { "type": "bullets", "heading": "Complexity", "items": ["Time: O(n), one pass", "Space: O(n), the stack"] }
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "title": "Recap",
+      "segments": [
+        {
+          "id": "r01",
+          "text": "Quick recap. The problem: are the brackets closed by the right type, in the right order? Counting fails, because it cannot see order. A stack fixes it.",
+          "visual": { "type": "takeaway", "big": "Order matters", "sub": "Valid parentheses, LeetCode 20" }
+        },
+        {
+          "id": "r02",
+          "text": "The code in four steps: push the closer for each opener, pop and compare for each closer, return false on a mismatch, and at the end check that the stack is empty.",
+          "visual": { "type": "bullets", "heading": "The code in four steps", "items": ["Opener: push its closer", "Closer: pop and compare", "Mismatch or empty stack: false", "End: stack must be empty"] }
+        },
+        {
+          "id": "r03",
+          "text": "The takeaway: when the order of things matters, reach for a stack. If this helped, comment the problem you want next.",
+          "visual": { "type": "takeaway", "big": "Last in, first out", "sub": "Use a stack when order matters" }
+        }
+      ]
+    }
+  ]
+}

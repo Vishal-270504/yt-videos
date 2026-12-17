@@ -10,7 +10,8 @@ export type Visual =
   | { type: "trace"; rows: { n: string; count: string }[] }
   | { type: "asserts"; checks: { expr: string; want: string }[] }
   | { type: "array"; values: number[]; picked?: number[] }
-  | { type: "table"; headers: string[]; rows: string[][] };
+  | { type: "table"; headers: string[]; rows: string[][] }
+  | { type: "list"; values: number[]; reversed?: boolean };
 
 export type Segment = {
   id: string;
@@ -34,7 +35,7 @@ export type EpisodeData = {
   title: string;
   problem: { name: string; sheet: string; step: string; statement: string };
   voice: { name: string; speed: number; resolved?: string };
-  code: { language: string; lines: string[] };
+  code: { language: string; lines: string[]; file?: string };
   sections: Section[];
   totalSec: number;
   metadata?: { title: string; description: string; tags: string[] };

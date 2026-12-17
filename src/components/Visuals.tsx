@@ -158,6 +158,33 @@ export const VisualView: React.FC<{ visual: Visual }> = ({ visual }) => {
         </Center>
       );
 
+    case "list":
+      // A linked list: each node is a box, and the arrow between boxes points the way the pointers point.
+      return (
+        <Center>
+          <div style={{ display: "flex", alignItems: "center", gap: 0 }}>
+            {visual.values.map((v, i) => {
+              const s = enter(f, i * 10, 12);
+              const isLast = i === visual.values.length - 1;
+              return (
+                <React.Fragment key={i}>
+                  {i === 0 && visual.reversed && <div style={{ fontFamily: theme.mono, fontSize: 36, color: theme.grey, marginRight: 14, opacity: s }}>null</div>}
+                  <div style={{ width: 130, height: 130, borderRadius: 18, border: `3px solid ${theme.accent}`, background: theme.accentSoft, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: theme.mono, fontSize: 64, fontWeight: 700, opacity: s }}>
+                    {v}
+                  </div>
+                  {!isLast && (
+                    <div style={{ width: 80, textAlign: "center", fontSize: 56, color: theme.grey, opacity: enter(f, i * 10 + 6, 10) }}>
+                      {visual.reversed ? "←" : "→"}
+                    </div>
+                  )}
+                  {isLast && !visual.reversed && <div style={{ fontFamily: theme.mono, fontSize: 36, color: theme.grey, marginLeft: 14, opacity: s }}>null</div>}
+                </React.Fragment>
+              );
+            })}
+          </div>
+        </Center>
+      );
+
     case "table":
       return (
         <div style={{ width: "100%", fontFamily: theme.mono, fontSize: 40 }}>

@@ -1,0 +1,204 @@
+{
+  "id": "dsa-04-reverse-linked-list",
+  "title": "Reverse a linked list in Java: save, flip, move (LeetCode 206)",
+  "problem": {
+    "name": "Reverse Linked List",
+    "sheet": "LeetCode (problem 206)",
+    "step": "LeetCode 206",
+    "statement": "Given the head of a singly linked list, reverse the list and return the new head.",
+    "examples": ["1->2->3->4->5 -> 5->4->3->2->1", "[] -> []", "[1] -> [1]"],
+    "source": "https://leetcode.com/problems/reverse-linked-list/"
+  },
+  "metadata": {
+    "title": "Reverse a linked list in Java: save, flip, move (LeetCode 206)",
+    "description": "Reversing a linked list is a classic interview warm-up. The trap is flipping an arrow before you save the rest of the list. We walk through the three-pointer loop, write the Java solution line by line, and test it.\n\nProblem: Reverse Linked List, LeetCode 206. https://leetcode.com/problems/reverse-linked-list/\n\nThe narration is an AI-generated voice.",
+    "tags": ["java", "leetcode", "linked list", "pointers", "coding interview", "data structures"]
+  },
+  "thumbnail": {
+    "big": ["REVERSE", "LIST"],
+    "sub": "Save, flip, move",
+    "code": ["cur.next=prev", "prev=cur"]
+  },
+  "code": {
+    "language": "java",
+    "file": "Solution.java",
+    "lines": [
+      "class Solution {",
+      "    public ListNode reverseList(ListNode head) {",
+      "        ListNode prev = null;",
+      "        ListNode cur = head;",
+      "        while (cur != null) {",
+      "            ListNode next = cur.next;",
+      "            cur.next = prev;",
+      "            prev = cur;",
+      "            cur = next;",
+      "        }",
+      "        return prev;",
+      "    }",
+      "}"
+    ]
+  },
+  "voice": { "name": "am_michael", "speed": 1.1 },
+  "sections": [
+    {
+      "kind": "concept",
+      "title": "The idea",
+      "segments": [
+        {
+          "id": "c01",
+          "text": "Reversing a linked list is one of the most common warm-up questions in interviews. You get the head of a list: one, two, three, four. You must return the same nodes in reverse: four, three, two, one. A linked list has no index. Each node only knows the node after it, so we have to rewire the arrows.",
+          "visual": { "type": "title", "title": "Reverse a linked list", "sub": "LeetCode problem 206" }
+        },
+        {
+          "id": "c02",
+          "text": "Here is the list. Notice that reversing does not move any values. Only the arrows change. Each box holds a value and an arrow to the next box. To reverse it, every arrow must point the other way. The trouble is that if we flip one arrow too early, we lose the rest of the list.",
+          "visual": { "type": "list", "values": [1, 2, 3, 4] }
+        },
+        {
+          "id": "c03",
+          "text": "This is the trap. If you flip the first arrow before you save the second node, nothing points to the rest of the list any more. So before we change any arrow, we save where we were going.",
+          "visual": { "type": "bullets", "heading": "The trap", "items": ["Flip 1 back to nothing: 2 is lost", "Save the next node first", "Then rewire, then move on"] }
+        },
+        {
+          "id": "c04",
+          "text": "We carry three pointers. prev is the reversed part, which starts empty. cur is the node we are looking at. next is the saved rest of the list. Each pass moves all three forward by one step. Here is the first pass on one, two, three.",
+          "visual": { "type": "table", "headers": ["prev", "cur", "next"], "rows": [["null", "1", "2"]] }
+        },
+        {
+          "id": "c05",
+          "text": "Each pass does three things. Save the next node. Point the current node back at the reversed part. Then move prev and cur one step forward. When cur reaches the end, prev is the new head. The loop never looks back, because it only ever looks at the node it is standing on.",
+          "visual": { "type": "bullets", "heading": "Each pass", "items": ["Save next", "Flip cur back to prev", "Move prev and cur forward"] }
+        },
+        {
+          "id": "c06",
+          "text": "Two edge cases. An empty list has no head, so we return null. A list with one node is already reversed. Our loop handles both: for an empty list it never runs, and for one node it runs once. Most students find this question easier once they draw the arrows on paper.",
+          "visual": { "type": "bullets", "heading": "Two edge cases", "items": ["Empty list: return null", "One node: already reversed", "Loop stops when cur is null"] }
+        },
+        {
+          "id": "c07",
+          "text": "The plan: keep three pointers, loop while there is a current node, flip one arrow on each pass, and return prev, the new head. Next, we write the Java line by line, and I explain each line and why it is there.",
+          "visual": { "type": "bullets", "heading": "The plan", "items": ["Three pointers: prev, cur, next", "Loop while cur is not null", "Return prev, the new head"] }
+        }
+      ]
+    },
+    {
+      "kind": "solve",
+      "title": "Writing the solution",
+      "segments": [
+        {
+          "id": "s01",
+          "codeLine": 1,
+          "showUpTo": 2,
+          "text": "We start with class Solution, the wrapper that LeetCode expects. The method header comes next. It takes head, the first node, and returns the new first node after reversal. LeetCode checks the node we return, so the answer is the new head, not the old one."
+        },
+        {
+          "id": "s02",
+          "codeLine": 2,
+          "text": "ListNode is the node type LeetCode gives us. Each node has a value and a next pointer. The return type is a node, the head of the reversed list, not a list of numbers."
+        },
+        {
+          "id": "s03",
+          "codeLine": 3,
+          "text": "prev starts as null. It will hold the reversed part. Before anything is reversed, the reversed part is empty, and null is the correct end of a new list."
+        },
+        {
+          "id": "s04",
+          "codeLine": 4,
+          "text": "cur starts at head. It is the node we are looking at right now. We move cur forward on each pass until it falls off the end of the list."
+        },
+        {
+          "id": "s05",
+          "codeLine": 5,
+          "text": "While cur is not null, there is still a node to handle. When cur becomes null, we have passed the last node, and the loop stops. A while loop fits here, because we do not know how many nodes there are until we reach the end."
+        },
+        {
+          "id": "s06",
+          "codeLine": 6,
+          "text": "next saves cur dot next before we change anything. This is the line that stops us losing the rest of the list. If we flipped the arrow first, the list would be cut in two."
+        },
+        {
+          "id": "s07",
+          "codeLine": 7,
+          "text": "Now the flip: cur dot next gets prev. The current node points back at the reversed part, not forward. This is the rewiring step, and it is the whole idea."
+        },
+        {
+          "id": "s08",
+          "codeLine": 8,
+          "text": "prev moves forward to cur. The reversed part now includes the current node, so cur becomes the new head of the reversed part."
+        },
+        {
+          "id": "s09",
+          "codeLine": 9,
+          "showUpTo": 10,
+          "text": "cur moves forward to next, the node we saved. We use next here, not cur dot next, because the flip already changed cur's arrow. Line nine finishes the pass, and the closing brace on line ten ends the while loop."
+        },
+        {
+          "id": "s10",
+          "codeLine": 11,
+          "showUpTo": 13,
+          "text": "When the loop ends, prev is the last node we visited, which is the new head of the reversed list. We return it. Lines twelve and thirteen close the method and the class."
+        },
+        {
+          "id": "s11",
+          "codeLine": 11,
+          "showUpTo": 13,
+          "text": "Dry run on one, two, three. Start: prev is null and cur is one. Save next as two. Point one back at null. Then prev moves to one, and cur moves to two.",
+          "visual": { "type": "table", "headers": ["prev", "cur", "next"], "rows": [["null", "1", "2"]] }
+        },
+        {
+          "id": "s12",
+          "codeLine": 11,
+          "showUpTo": 13,
+          "text": "Second pass: cur is two. Save next as three, and point two back at one. The reversed part is now two, then one. cur moves to three.",
+          "visual": { "type": "table", "headers": ["prev", "cur", "next"], "rows": [["null", "1", "2"], ["1", "2", "3"]] }
+        },
+        {
+          "id": "s13",
+          "codeLine": 11,
+          "showUpTo": 13,
+          "text": "Third pass: cur is three, and next is null. Point three back at two. Then cur becomes null, so the loop stops, and prev is three. The answer reads three, two, one.",
+          "visual": { "type": "table", "headers": ["prev", "cur", "next"], "rows": [["null", "1", "2"], ["1", "2", "3"], ["2", "3", "null"]] }
+        },
+        {
+          "id": "s14",
+          "codeLine": 11,
+          "showUpTo": 13,
+          "text": "Now we test. A five-node list reverses to five, four, three, two, one. An empty list stays empty. A single node stays the same. These are the three edge cases we planned for.",
+          "visual": { "type": "asserts", "checks": [
+            { "expr": "reverseList(1,2,3,4,5)", "want": "5,4,3,2,1" },
+            { "expr": "reverseList(empty)", "want": "empty" },
+            { "expr": "reverseList(1)", "want": "1" }
+          ] }
+        },
+        {
+          "id": "s15",
+          "codeLine": 11,
+          "showUpTo": 13,
+          "text": "Complexity. One pass over the list, so the time is order n. We only keep three pointers, so the extra space is constant, however long the list is.",
+          "visual": { "type": "bullets", "heading": "Complexity", "items": ["Time: O(n), one pass", "Space: O(1), three pointers"] }
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "title": "Recap",
+      "segments": [
+        {
+          "id": "r01",
+          "text": "Quick recap. The problem: reverse a linked list. The key: save the next node before you flip the arrow, or you lose the rest of the list.",
+          "visual": { "type": "takeaway", "big": "Save, flip, move", "sub": "Reverse a linked list, LeetCode 206" }
+        },
+        {
+          "id": "r02",
+          "text": "The loop in three steps: save next, flip the arrow back to prev, then move prev and cur forward. When cur is null, return prev.",
+          "visual": { "type": "bullets", "heading": "The loop in three steps", "items": ["Save next", "Flip cur.next to prev", "Move prev and cur forward"] }
+        },
+        {
+          "id": "r03",
+          "text": "The takeaway: save what you would lose before you change any pointer. Try drawing the arrows on paper before you code. If this helped, comment the problem you want next.",
+          "visual": { "type": "takeaway", "big": "Save before you flip", "sub": "Linked lists, LeetCode 206" }
+        }
+      ]
+    }
+  ]
+}

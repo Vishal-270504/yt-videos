@@ -22,7 +22,7 @@ const SegmentScene: React.FC<{ section: Section; seg: Segment }> = ({ section, s
   <AbsoluteFill>
     <Header label={label(section, seg)} />
     {section.kind === "solve" ? (
-      <SolveBody lines={episode.code.lines} seg={seg} />
+      <SolveBody lines={episode.code.lines} seg={seg} file={episode.code.file ?? "Solution.java"} />
     ) : (
       seg.visual && (
         <div style={{ position: "absolute", top: 150, left: 0, right: 0, height: 640 }}>
