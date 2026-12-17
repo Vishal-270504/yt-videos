@@ -1,0 +1,16 @@
+{
+  "sheet": "Strivers A2Z DSA Sheet",
+  "source": "takeuforward.org (verify each entry before publishing)",
+  "note": "Only verified entries are listed. Add the rest in sheet order from the official sheet. Do not guess the order.",
+  "problems": [
+    {
+      "n": 1,
+      "step": "1.4",
+      "name": "Count Digits",
+      "episode": "dsa-01-count-digits",
+      "status": "done",
+      "verified": false,
+      "verifyNote": "Search showed Count Digits as the first problem under step 1.4 (Know Basic Maths). Confirm on takeuforward before publishing."
+    }
+  ]
+}

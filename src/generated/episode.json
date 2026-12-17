@@ -1,0 +1,442 @@
+{
+  "id": "dsa-01-count-digits",
+  "title": "Count the digits of a number (Strivers A2Z, step 1.4)",
+  "problem": {
+    "name": "Count Digits",
+    "sheet": "Strivers A2Z DSA Sheet",
+    "step": "1.4 Know Basic Maths",
+    "statement": "Given an integer n, return how many digits it has.",
+    "examples": [
+      "12345 -> 5",
+      "0 -> 1",
+      "-7 -> 1"
+    ],
+    "source": "Verify on takeuforward.org (A2Z sheet, step 1.4, first problem) before publishing."
+  },
+  "metadata": {
+    "title": "Count digits of a number in Java: divide by 10",
+    "description": "Count the digits of a number without turning it into a string. We peel off one digit at a time with integer division, then write the Java solution line by line and test it.\n\nProblem from the Strivers A2Z DSA Sheet, step 1.4. Sheet: https://takeuforward.org/\n\nThe narration is an AI-generated voice.",
+    "tags": [
+      "java",
+      "dsa",
+      "coding interview",
+      "data structures",
+      "programming"
+    ]
+  },
+  "thumbnail": {
+    "chip": "JAVA \u00b7 DSA 1.4",
+    "big": [
+      "COUNT",
+      "DIGITS"
+    ],
+    "sub": "Divide by 10 until zero",
+    "code": [
+      "n = n / 10;",
+      "count++;"
+    ]
+  },
+  "voice": {
+    "name": "am_michael",
+    "speed": 1.1,
+    "resolved": "am_michael"
+  },
+  "code": {
+    "language": "java",
+    "lines": [
+      "public class CountDigits {",
+      "    public static int countDigits(int n) {",
+      "        n = Math.abs(n);",
+      "        if (n == 0) {",
+      "            return 1;",
+      "        }",
+      "        int count = 0;",
+      "        while (n > 0) {",
+      "            n = n / 10;",
+      "            count++;",
+      "        }",
+      "        return count;",
+      "    }",
+      "}"
+    ]
+  },
+  "sections": [
+    {
+      "kind": "concept",
+      "title": "The idea",
+      "segments": [
+        {
+          "id": "c01",
+          "text": "Every coding interview starts with a question like this: how many digits does a number have? For twelve thousand three hundred forty five, the answer is five. It looks too simple, but it teaches the trick behind many number problems: peel off one digit at a time.",
+          "visual": {
+            "type": "title",
+            "title": "Count the digits of a number",
+            "sub": "Strivers A2Z sheet, step 1.4"
+          },
+          "audio": "audio/dsa-01-count-digits/c01.wav",
+          "startSec": 0.0,
+          "durSec": 16.275
+        },
+        {
+          "id": "c02",
+          "text": "Every whole number is a row of digits, and each sits in a place: ones, tens, hundreds, and so on. The computer stores the number as a value, not as a row of characters. So we reach the digits with arithmetic.",
+          "visual": {
+            "type": "digits",
+            "number": "12345"
+          },
+          "audio": "audio/dsa-01-count-digits/c02.wav",
+          "startSec": 16.625,
+          "durSec": 14.075
+        },
+        {
+          "id": "c03",
+          "text": "Here is the trick. Integer division by ten removes the last digit. Integer division keeps only the whole part of the answer. Twelve thousand three hundred forty five divided by ten gives one thousand two hundred thirty four. The five is gone. Each division by ten removes exactly one digit.",
+          "visual": {
+            "type": "divide",
+            "steps": [
+              "12345",
+              "1234",
+              "123",
+              "12",
+              "1",
+              "0"
+            ]
+          },
+          "audio": "audio/dsa-01-count-digits/c03.wav",
+          "startSec": 31.05,
+          "durSec": 19.5
+        },
+        {
+          "id": "c04",
+          "text": "So keep dividing. One thousand two hundred thirty four becomes one hundred twenty three, then twelve, then one, then zero. That is five divisions, and each one removed a digit. So the count is how many times we can divide by ten before the number reaches zero. We keep a counter and add one each time.",
+          "visual": {
+            "type": "counter",
+            "steps": [
+              {
+                "n": "12345",
+                "count": 0
+              },
+              {
+                "n": "1234",
+                "count": 1
+              },
+              {
+                "n": "123",
+                "count": 2
+              },
+              {
+                "n": "12",
+                "count": 3
+              },
+              {
+                "n": "1",
+                "count": 4
+              },
+              {
+                "n": "0",
+                "count": 5
+              }
+            ]
+          },
+          "audio": "audio/dsa-01-count-digits/c04.wav",
+          "startSec": 50.9,
+          "durSec": 19.725
+        },
+        {
+          "id": "c05",
+          "text": "Why integer division? In Java, when both numbers are whole, one slash keeps only the whole part. Seven divided by two gives three. With a decimal, seven point zero divided by two gives three point five, a fraction, and we do not want that.",
+          "visual": {
+            "type": "bullets",
+            "heading": "Why integer division",
+            "items": [
+              "7 / 2 gives 3 for whole numbers",
+              "7.0 / 2 gives 3.5, a decimal",
+              "So int division keeps only the whole part"
+            ]
+          },
+          "audio": "audio/dsa-01-count-digits/c05.wav",
+          "startSec": 70.975,
+          "durSec": 16.2
+        },
+        {
+          "id": "c06",
+          "text": "Two edge cases. Zero has one digit, even though dividing zero gives zero straight away, so the loop would never run. And a negative number has the same digits as its positive version, so we take the absolute value first.",
+          "visual": {
+            "type": "bullets",
+            "heading": "Two edge cases",
+            "items": [
+              "Zero has one digit",
+              "Negative numbers: use the absolute value"
+            ]
+          },
+          "audio": "audio/dsa-01-count-digits/c06.wav",
+          "startSec": 87.525,
+          "durSec": 15.25
+        },
+        {
+          "id": "c07",
+          "text": "The plan: make the number positive and handle zero. Then loop: divide by ten and count one, until the number reaches zero. Then return the count. Next, we write each line of Java, and I explain what it does and why it is there.",
+          "visual": {
+            "type": "bullets",
+            "heading": "The plan",
+            "items": [
+              "Make n positive, handle zero",
+              "Loop: divide by ten, count one",
+              "Return the counter"
+            ]
+          },
+          "audio": "audio/dsa-01-count-digits/c07.wav",
+          "startSec": 103.125,
+          "durSec": 14.975
+        }
+      ]
+    },
+    {
+      "kind": "solve",
+      "title": "Writing the solution",
+      "segments": [
+        {
+          "id": "s01",
+          "codeLine": 1,
+          "showUpTo": 2,
+          "text": "We begin with the class and the method header. In Java, every program lives inside a class, so public class CountDigits names it. public static int means anyone can call the method, and it returns an int. countDigits is the name, and n is the input number.",
+          "audio": "audio/dsa-01-count-digits/s01.wav",
+          "startSec": 118.45,
+          "durSec": 17.725
+        },
+        {
+          "id": "s02",
+          "codeLine": 3,
+          "text": "Line three makes n positive with Math dot abs. Digits have no sign. Without this line, a negative number fails the loop test straight away, and we would return zero, which is wrong.",
+          "audio": "audio/dsa-01-count-digits/s02.wav",
+          "startSec": 136.525,
+          "durSec": 12.65
+        },
+        {
+          "id": "s03",
+          "codeLine": 4,
+          "text": "Now the zero check. The loop only runs while n is greater than zero, so an input of zero would skip it and return zero. But zero has one digit, so we handle it on purpose with this if statement.",
+          "audio": "audio/dsa-01-count-digits/s03.wav",
+          "startSec": 149.525,
+          "durSec": 13.65
+        },
+        {
+          "id": "s04",
+          "codeLine": 5,
+          "showUpTo": 6,
+          "text": "If n is zero, we return one. return sends the answer back to the caller and leaves at once, so nothing below runs for zero. The closing brace on line six ends the if block.",
+          "audio": "audio/dsa-01-count-digits/s04.wav",
+          "startSec": 163.525,
+          "durSec": 12.325
+        },
+        {
+          "id": "s05",
+          "codeLine": 7,
+          "text": "int count equals zero. count is our tally. No digits are removed yet, so it starts at zero. Java needs the type, int, the first time we create a variable.",
+          "audio": "audio/dsa-01-count-digits/s05.wav",
+          "startSec": 176.2,
+          "durSec": 10.925
+        },
+        {
+          "id": "s06",
+          "codeLine": 8,
+          "text": "The while loop repeats its body while its condition is true. n greater than zero means at least one digit is left. When n reaches zero, the condition fails and the loop stops on its own.",
+          "audio": "audio/dsa-01-count-digits/s06.wav",
+          "startSec": 187.475,
+          "durSec": 12.425
+        },
+        {
+          "id": "s07",
+          "codeLine": 9,
+          "text": "Inside the loop, n equals n divided by ten. Both sides are ints, so Java does integer division and throws away the fraction. That drops the last digit. Twelve thousand three hundred forty five becomes one thousand two hundred thirty four.",
+          "audio": "audio/dsa-01-count-digits/s07.wav",
+          "startSec": 200.25,
+          "durSec": 16.475
+        },
+        {
+          "id": "s08",
+          "codeLine": 10,
+          "showUpTo": 11,
+          "text": "count plus plus adds one, recording that we removed a digit. The closing brace on line eleven ends the loop, so the code after it runs only once the loop has finished.",
+          "audio": "audio/dsa-01-count-digits/s08.wav",
+          "startSec": 217.075,
+          "durSec": 11.675
+        },
+        {
+          "id": "s09",
+          "codeLine": 12,
+          "showUpTo": 14,
+          "text": "Line twelve returns count. It sits after the loop, not inside it, so it runs only when every digit is gone. Lines thirteen and fourteen close the method and the class.",
+          "audio": "audio/dsa-01-count-digits/s09.wav",
+          "startSec": 229.1,
+          "durSec": 11.775
+        },
+        {
+          "id": "s10",
+          "codeLine": 12,
+          "showUpTo": 14,
+          "text": "Dry run on 1234. Start: n is 1234, count is 0. n is greater than zero, so we go in.",
+          "visual": {
+            "type": "trace",
+            "rows": [
+              {
+                "n": "1234",
+                "count": "0"
+              }
+            ]
+          },
+          "audio": "audio/dsa-01-count-digits/s10.wav",
+          "startSec": 241.225,
+          "durSec": 8.725
+        },
+        {
+          "id": "s11",
+          "codeLine": 12,
+          "showUpTo": 14,
+          "text": "After one pass, n is 123 and count is 1. The four is gone. 123 is still above zero, so we go round again.",
+          "visual": {
+            "type": "trace",
+            "rows": [
+              {
+                "n": "1234",
+                "count": "0"
+              },
+              {
+                "n": "123",
+                "count": "1"
+              }
+            ]
+          },
+          "audio": "audio/dsa-01-count-digits/s11.wav",
+          "startSec": 250.3,
+          "durSec": 10.25
+        },
+        {
+          "id": "s12",
+          "codeLine": 12,
+          "showUpTo": 14,
+          "text": "Pass two: n is 12, count is 2. Pass three: n is 1, count is 3. Pass four: n is 0, count is 4. Now zero is not greater than zero, so the loop stops.",
+          "visual": {
+            "type": "trace",
+            "rows": [
+              {
+                "n": "1234",
+                "count": "0"
+              },
+              {
+                "n": "123",
+                "count": "1"
+              },
+              {
+                "n": "12",
+                "count": "2"
+              },
+              {
+                "n": "1",
+                "count": "3"
+              },
+              {
+                "n": "0",
+                "count": "4"
+              }
+            ]
+          },
+          "audio": "audio/dsa-01-count-digits/s12.wav",
+          "startSec": 260.9,
+          "durSec": 12.325
+        },
+        {
+          "id": "s13",
+          "codeLine": 12,
+          "showUpTo": 14,
+          "text": "Line twelve returns four. 1234 has four digits, so it is right. Now we test it. We call the method with a few inputs and compare each answer with the expected one.",
+          "visual": {
+            "type": "asserts",
+            "checks": [
+              {
+                "expr": "countDigits(12345)",
+                "want": "5"
+              },
+              {
+                "expr": "countDigits(0)",
+                "want": "1"
+              },
+              {
+                "expr": "countDigits(-7)",
+                "want": "1"
+              }
+            ]
+          },
+          "audio": "audio/dsa-01-count-digits/s13.wav",
+          "startSec": 273.575,
+          "durSec": 11.95
+        },
+        {
+          "id": "s14",
+          "codeLine": 12,
+          "showUpTo": 14,
+          "text": "Complexity. The loop runs once per digit, so the time grows with the number of digits, about log base ten of n. This version keeps only n and count, so the space stays constant however big the number is.",
+          "visual": {
+            "type": "bullets",
+            "heading": "Complexity",
+            "items": [
+              "Time: one pass per digit, about log10 n",
+              "Space: O(1), two variables"
+            ]
+          },
+          "audio": "audio/dsa-01-count-digits/s14.wav",
+          "startSec": 285.875,
+          "durSec": 13.925
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "title": "Recap",
+      "segments": [
+        {
+          "id": "r01",
+          "text": "Quick recap. The problem: count the digits of a number. The idea: integer division by ten removes the last digit, so we count the divisions until we reach zero.",
+          "visual": {
+            "type": "takeaway",
+            "big": "Divide by 10 and count",
+            "sub": "Count digits, step 1.4"
+          },
+          "audio": "audio/dsa-01-count-digits/r01.wav",
+          "startSec": 300.15,
+          "durSec": 11.175
+        },
+        {
+          "id": "r02",
+          "text": "The Java code: take the absolute value, treat zero as one digit, loop while n is greater than zero, divide by ten and count, then return the count.",
+          "visual": {
+            "type": "bullets",
+            "heading": "The code in four steps",
+            "items": [
+              "Math.abs(n)",
+              "Zero returns one",
+              "While n > 0: n = n / 10, count++",
+              "Return count"
+            ]
+          },
+          "audio": "audio/dsa-01-count-digits/r02.wav",
+          "startSec": 311.675,
+          "durSec": 10.4
+        },
+        {
+          "id": "r03",
+          "text": "The takeaway: peel digits off with integer division. The same trick powers reversing a number, the next problem on the sheet.",
+          "visual": {
+            "type": "takeaway",
+            "big": "Peel digits with / 10",
+            "sub": "Next: reverse a number"
+          },
+          "audio": "audio/dsa-01-count-digits/r03.wav",
+          "startSec": 322.425,
+          "durSec": 8.425
+        }
+      ]
+    }
+  ],
+  "totalSec": 330.85
+}
