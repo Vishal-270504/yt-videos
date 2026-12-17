@@ -1,64 +1,65 @@
 {
-  "id": "dsa-01-count-digits",
-  "title": "Count the digits of a number (Strivers A2Z, step 1.4)",
+  "id": "dsa-02-two-sum",
+  "title": "Two Sum in Java: the hash map trick (LeetCode 1)",
   "problem": {
-    "name": "Count Digits",
-    "sheet": "Strivers A2Z DSA Sheet",
-    "step": "1.4 Know Basic Maths",
-    "statement": "Given an integer n, return how many digits it has.",
+    "name": "Two Sum",
+    "sheet": "LeetCode (problem 1)",
+    "step": "LeetCode 1",
+    "statement": "Given an array of integers and a target, return the indices of the two numbers that add up to the target.",
     "examples": [
-      "12345 -> 5",
-      "0 -> 1",
-      "-7 -> 1"
+      "[2,7,11,15], 9 -> [0,1]",
+      "[3,2,4], 6 -> [1,2]",
+      "[3,3], 6 -> [0,1]"
     ],
-    "source": "Verify on takeuforward.org (A2Z sheet, step 1.4, first problem) before publishing."
+    "source": "https://leetcode.com/problems/two-sum/"
   },
   "metadata": {
-    "title": "Count digits of a number in Java: divide by 10",
-    "description": "Count the digits of a number without turning it into a string. We peel off one digit at a time with integer division, then write the Java solution line by line and test it.\n\nProblem from the Strivers A2Z DSA Sheet, step 1.4. Sheet: https://takeuforward.org/\n\nThe narration is an AI-generated voice.",
+    "title": "Two Sum in Java: the hash map trick (LeetCode 1)",
+    "description": "Two Sum is problem number one on LeetCode. We start with the slow two-loop idea, then fix it with a hash map that remembers numbers we have already seen. Then we write the Java solution line by line and test it.\n\nProblem: Two Sum, LeetCode 1. https://leetcode.com/problems/two-sum/\n\nThe narration is an AI-generated voice.",
     "tags": [
       "java",
-      "dsa",
+      "leetcode",
+      "two sum",
+      "hash map",
       "coding interview",
-      "data structures",
-      "programming"
+      "data structures"
     ]
   },
   "thumbnail": {
-    "chip": "JAVA \u00b7 DSA 1.4",
+    "chip": "JAVA \u00b7 LEETCODE 1",
     "big": [
-      "COUNT",
-      "DIGITS"
+      "TWO",
+      "SUM"
     ],
-    "sub": "Divide by 10 until zero",
+    "sub": "Look up, then store",
     "code": [
-      "n = n / 10;",
-      "count++;"
+      "need = t-x",
+      "seen.put(x)"
+    ]
+  },
+  "code": {
+    "language": "java",
+    "lines": [
+      "import java.util.HashMap;",
+      "public class TwoSum {",
+      "    public static int[] twoSum(int[] nums, int target) {",
+      "        HashMap<Integer, Integer> seen = new HashMap<>();",
+      "        for (int i = 0; i < nums.length; i++) {",
+      "            int need = target - nums[i];",
+      "            if (seen.containsKey(need)) {",
+      "                return new int[] {seen.get(need), i};",
+      "            }",
+      "            seen.put(nums[i], i);",
+      "        }",
+      "        return new int[] {};",
+      "    }",
+      "}"
     ]
   },
   "voice": {
     "name": "am_michael",
     "speed": 1.1,
     "resolved": "am_michael"
-  },
-  "code": {
-    "language": "java",
-    "lines": [
-      "public class CountDigits {",
-      "    public static int countDigits(int n) {",
-      "        n = Math.abs(n);",
-      "        if (n == 0) {",
-      "            return 1;",
-      "        }",
-      "        int count = 0;",
-      "        while (n > 0) {",
-      "            n = n / 10;",
-      "            count++;",
-      "        }",
-      "        return count;",
-      "    }",
-      "}"
-    ]
   },
   "sections": [
     {
@@ -67,127 +68,115 @@
       "segments": [
         {
           "id": "c01",
-          "text": "Every coding interview starts with a question like this: how many digits does a number have? For twelve thousand three hundred forty five, the answer is five. It looks too simple, but it teaches the trick behind many number problems: peel off one digit at a time.",
+          "text": "Two Sum is problem number one on LeetCode, and it is the one most programmers meet first in an interview. You get a list of numbers and a target. Find two numbers that add up to the target, and return their positions. It looks simple, but it teaches a trick that shows up in many interview problems: remember what you have already seen.",
           "visual": {
             "type": "title",
-            "title": "Count the digits of a number",
-            "sub": "Strivers A2Z sheet, step 1.4"
+            "title": "Two Sum",
+            "sub": "LeetCode problem 1"
           },
-          "audio": "audio/dsa-01-count-digits/c01.wav",
+          "audio": "audio/dsa-02-two-sum/c01.wav",
           "startSec": 0.0,
-          "durSec": 16.275
+          "durSec": 20.3
         },
         {
           "id": "c02",
-          "text": "Every whole number is a row of digits, and each sits in a place: ones, tens, hundreds, and so on. The computer stores the number as a value, not as a row of characters. So we reach the digits with arithmetic.",
+          "text": "Take the list two, seven, eleven, fifteen, and the target nine. The answer is positions zero and one, because two plus seven makes nine. The first idea most people try is to check every pair. That works, but it is slow. With n numbers, you check about n times n pairs.",
           "visual": {
-            "type": "digits",
-            "number": "12345"
+            "type": "array",
+            "values": [
+              2,
+              7,
+              11,
+              15
+            ],
+            "picked": [
+              0,
+              1
+            ]
           },
-          "audio": "audio/dsa-01-count-digits/c02.wav",
-          "startSec": 16.625,
-          "durSec": 14.075
+          "audio": "audio/dsa-02-two-sum/c02.wav",
+          "startSec": 20.65,
+          "durSec": 17.875
         },
         {
           "id": "c03",
-          "text": "Here is the trick. Integer division by ten removes the last digit. Integer division keeps only the whole part of the answer. Twelve thousand three hundred forty five divided by ten gives one thousand two hundred thirty four. The five is gone. Each division by ten removes exactly one digit.",
+          "text": "The brute force idea uses two nested loops. For each number, check every other number after it. That is about n times n checks. With a million numbers, that is a trillion checks, far too slow for an interview.",
           "visual": {
-            "type": "divide",
-            "steps": [
-              "12345",
-              "1234",
-              "123",
-              "12",
-              "1",
-              "0"
+            "type": "bullets",
+            "heading": "Brute force",
+            "items": [
+              "Check every pair with two loops",
+              "About n times n checks",
+              "Too slow for big lists"
             ]
           },
-          "audio": "audio/dsa-01-count-digits/c03.wav",
-          "startSec": 31.05,
-          "durSec": 19.5
+          "audio": "audio/dsa-02-two-sum/c03.wav",
+          "startSec": 38.875,
+          "durSec": 13.95
         },
         {
           "id": "c04",
-          "text": "So keep dividing. One thousand two hundred thirty four becomes one hundred twenty three, then twelve, then one, then zero. That is five divisions, and each one removed a digit. So the count is how many times we can divide by ten before the number reaches zero. We keep a counter and add one each time.",
+          "text": "Here is the better idea. For each number x, we do not need to search for the other number in a loop. We need the number that completes the pair, which is target minus x. If that number was already seen, we are done. A lookup in a hash map takes about one step.",
           "visual": {
-            "type": "counter",
-            "steps": [
-              {
-                "n": "12345",
-                "count": 0
-              },
-              {
-                "n": "1234",
-                "count": 1
-              },
-              {
-                "n": "123",
-                "count": 2
-              },
-              {
-                "n": "12",
-                "count": 3
-              },
-              {
-                "n": "1",
-                "count": 4
-              },
-              {
-                "n": "0",
-                "count": 5
-              }
+            "type": "bullets",
+            "heading": "The better idea",
+            "items": [
+              "need = target - x",
+              "Look up need in a hash map",
+              "Seen before? We are done"
             ]
           },
-          "audio": "audio/dsa-01-count-digits/c04.wav",
-          "startSec": 50.9,
-          "durSec": 19.725
+          "audio": "audio/dsa-02-two-sum/c04.wav",
+          "startSec": 53.175,
+          "durSec": 16.45
         },
         {
           "id": "c05",
-          "text": "Why integer division? In Java, when both numbers are whole, one slash keeps only the whole part. Seven divided by two gives three. With a decimal, seven point zero divided by two gives three point five, a fraction, and we do not want that.",
+          "text": "A hash map stores keys with values, and looking up a key is fast on average. As we walk the list, we store each number with its position. Then each lookup costs about one step, and the whole pass costs n steps. This is why hash maps show up so often in interviews.",
           "visual": {
             "type": "bullets",
-            "heading": "Why integer division",
+            "heading": "Hash map",
             "items": [
-              "7 / 2 gives 3 for whole numbers",
-              "7.0 / 2 gives 3.5, a decimal",
-              "So int division keeps only the whole part"
+              "Key: the number",
+              "Value: its position",
+              "Lookup: about one step"
             ]
           },
-          "audio": "audio/dsa-01-count-digits/c05.wav",
-          "startSec": 70.975,
-          "durSec": 16.2
+          "audio": "audio/dsa-02-two-sum/c05.wav",
+          "startSec": 69.975,
+          "durSec": 18.15
         },
         {
           "id": "c06",
-          "text": "Two edge cases. Zero has one digit, even though dividing zero gives zero straight away, so the loop would never run. And a negative number has the same digits as its positive version, so we take the absolute value first.",
+          "text": "Two edge cases. The same number can appear twice, like three and three with target six. We look up before we store, so a number never pairs with itself. And the problem promises exactly one answer.",
           "visual": {
             "type": "bullets",
             "heading": "Two edge cases",
             "items": [
-              "Zero has one digit",
-              "Negative numbers: use the absolute value"
+              "Look up before you store",
+              "Same value twice works",
+              "Exactly one answer is promised"
             ]
           },
-          "audio": "audio/dsa-01-count-digits/c06.wav",
-          "startSec": 87.525,
-          "durSec": 15.25
+          "audio": "audio/dsa-02-two-sum/c06.wav",
+          "startSec": 88.475,
+          "durSec": 13.375
         },
         {
           "id": "c07",
-          "text": "The plan: make the number positive and handle zero. Then loop: divide by ten and count one, until the number reaches zero. Then return the count. Next, we write each line of Java, and I explain what it does and why it is there.",
+          "text": "The plan: walk the list once. For each number, compute the need. If the need is in the map, return both positions. Otherwise, store this number and its position, and move on. Next, we write each line of Java, and I explain what it does and why.",
           "visual": {
             "type": "bullets",
             "heading": "The plan",
             "items": [
-              "Make n positive, handle zero",
-              "Loop: divide by ten, count one",
-              "Return the counter"
+              "Walk once, left to right",
+              "Check the map for target minus x",
+              "If missing, store x and its index"
             ]
           },
-          "audio": "audio/dsa-01-count-digits/c07.wav",
-          "startSec": 103.125,
-          "durSec": 14.975
+          "audio": "audio/dsa-02-two-sum/c07.wav",
+          "startSec": 102.2,
+          "durSec": 15.9
         }
       ]
     },
@@ -199,194 +188,211 @@
           "id": "s01",
           "codeLine": 1,
           "showUpTo": 2,
-          "text": "We begin with the class and the method header. In Java, every program lives inside a class, so public class CountDigits names it. public static int means anyone can call the method, and it returns an int. countDigits is the name, and n is the input number.",
-          "audio": "audio/dsa-01-count-digits/s01.wav",
+          "text": "We start with the import. HashMap lives in java dot util, so we bring it in at the top of the file. Then the class, public class TwoSum, which holds our method. Every Java file needs a class around its code.",
+          "audio": "audio/dsa-02-two-sum/s01.wav",
           "startSec": 118.45,
-          "durSec": 17.725
+          "durSec": 14.025
         },
         {
           "id": "s02",
           "codeLine": 3,
-          "text": "Line three makes n positive with Math dot abs. Digits have no sign. Without this line, a negative number fails the loop test straight away, and we would return zero, which is wrong.",
-          "audio": "audio/dsa-01-count-digits/s02.wav",
-          "startSec": 136.525,
-          "durSec": 12.65
+          "text": "The method header. public static int array means anyone can call it, and it returns an array of two positions. It takes nums, the list of numbers, and target, the sum we want.",
+          "audio": "audio/dsa-02-two-sum/s02.wav",
+          "startSec": 132.825,
+          "durSec": 11.85
         },
         {
           "id": "s03",
           "codeLine": 4,
-          "text": "Now the zero check. The loop only runs while n is greater than zero, so an input of zero would skip it and return zero. But zero has one digit, so we handle it on purpose with this if statement.",
-          "audio": "audio/dsa-01-count-digits/s03.wav",
-          "startSec": 149.525,
-          "durSec": 13.65
+          "text": "seen is the hash map. Its keys are numbers we have already passed, and its values are their positions. We create it empty before the loop starts, so nothing is seen yet.",
+          "audio": "audio/dsa-02-two-sum/s03.wav",
+          "startSec": 145.025,
+          "durSec": 11.3
         },
         {
           "id": "s04",
           "codeLine": 5,
-          "showUpTo": 6,
-          "text": "If n is zero, we return one. return sends the answer back to the caller and leaves at once, so nothing below runs for zero. The closing brace on line six ends the if block.",
-          "audio": "audio/dsa-01-count-digits/s04.wav",
-          "startSec": 163.525,
-          "durSec": 12.325
+          "text": "The for loop walks the list from index zero to the last index. i is the position we are looking at. nums dot length gives the list size, so the loop stops after the last number. i plus plus moves to the next position after each pass.",
+          "audio": "audio/dsa-02-two-sum/s04.wav",
+          "startSec": 156.675,
+          "durSec": 15.5
         },
         {
           "id": "s05",
-          "codeLine": 7,
-          "text": "int count equals zero. count is our tally. No digits are removed yet, so it starts at zero. Java needs the type, int, the first time we create a variable.",
-          "audio": "audio/dsa-01-count-digits/s05.wav",
-          "startSec": 176.2,
-          "durSec": 10.925
+          "codeLine": 6,
+          "text": "need is target minus nums of i. This is the number that would complete the pair with the current number. For target nine and value two, the need is seven.",
+          "audio": "audio/dsa-02-two-sum/s05.wav",
+          "startSec": 172.525,
+          "durSec": 9.825
         },
         {
           "id": "s06",
-          "codeLine": 8,
-          "text": "The while loop repeats its body while its condition is true. n greater than zero means at least one digit is left. When n reaches zero, the condition fails and the loop stops on its own.",
-          "audio": "audio/dsa-01-count-digits/s06.wav",
-          "startSec": 187.475,
-          "durSec": 12.425
+          "codeLine": 7,
+          "showUpTo": 9,
+          "text": "containsKey asks the map: have we seen need before? If yes, the if block runs. The closing brace on line nine ends the if block.",
+          "audio": "audio/dsa-02-two-sum/s06.wav",
+          "startSec": 182.7,
+          "durSec": 9.175
         },
         {
           "id": "s07",
-          "codeLine": 9,
-          "text": "Inside the loop, n equals n divided by ten. Both sides are ints, so Java does integer division and throws away the fraction. That drops the last digit. Twelve thousand three hundred forty five becomes one thousand two hundred thirty four.",
-          "audio": "audio/dsa-01-count-digits/s07.wav",
-          "startSec": 200.25,
-          "durSec": 16.475
+          "codeLine": 8,
+          "text": "If we found it, we return the two positions. seen dot get of need is the earlier index, and i is the current index. The return leaves the method at once, so the search stops as soon as the pair is found.",
+          "audio": "audio/dsa-02-two-sum/s07.wav",
+          "startSec": 192.225,
+          "durSec": 13.975
         },
         {
           "id": "s08",
           "codeLine": 10,
           "showUpTo": 11,
-          "text": "count plus plus adds one, recording that we removed a digit. The closing brace on line eleven ends the loop, so the code after it runs only once the loop has finished.",
-          "audio": "audio/dsa-01-count-digits/s08.wav",
-          "startSec": 217.075,
-          "durSec": 11.675
+          "text": "If it is not there, we store the current number: nums of i is the key, and i is the value. This happens after the check, so a number cannot pair with itself. The closing brace on line eleven ends the loop.",
+          "audio": "audio/dsa-02-two-sum/s08.wav",
+          "startSec": 206.55,
+          "durSec": 13.7
         },
         {
           "id": "s09",
           "codeLine": 12,
           "showUpTo": 14,
-          "text": "Line twelve returns count. It sits after the loop, not inside it, so it runs only when every digit is gone. Lines thirteen and fourteen close the method and the class.",
-          "audio": "audio/dsa-01-count-digits/s09.wav",
-          "startSec": 229.1,
-          "durSec": 11.775
+          "text": "If the loop finishes without a match, we return an empty array. The problem promises one answer, so this line only runs for bad input. Lines thirteen and fourteen close the method and the class.",
+          "audio": "audio/dsa-02-two-sum/s09.wav",
+          "startSec": 220.6,
+          "durSec": 13.125
         },
         {
           "id": "s10",
           "codeLine": 12,
           "showUpTo": 14,
-          "text": "Dry run on 1234. Start: n is 1234, count is 0. n is greater than zero, so we go in.",
+          "text": "Dry run. nums is two, seven, eleven, fifteen, and target is nine. At i equals zero, the value is two, so need is seven. The map is empty, so seven is not seen. We store two at index zero.",
           "visual": {
-            "type": "trace",
+            "type": "table",
+            "headers": [
+              "i",
+              "nums[i]",
+              "need",
+              "seen?"
+            ],
             "rows": [
-              {
-                "n": "1234",
-                "count": "0"
-              }
+              [
+                "0",
+                "2",
+                "7",
+                "no"
+              ]
             ]
           },
-          "audio": "audio/dsa-01-count-digits/s10.wav",
-          "startSec": 241.225,
-          "durSec": 8.725
+          "audio": "audio/dsa-02-two-sum/s10.wav",
+          "startSec": 234.075,
+          "durSec": 13.9
         },
         {
           "id": "s11",
           "codeLine": 12,
           "showUpTo": 14,
-          "text": "After one pass, n is 123 and count is 1. The four is gone. 123 is still above zero, so we go round again.",
+          "text": "At i equals one, the value is seven, so need is two. Two is in the map at index zero, so the if is true. We return zero and one.",
           "visual": {
-            "type": "trace",
+            "type": "table",
+            "headers": [
+              "i",
+              "nums[i]",
+              "need",
+              "seen?"
+            ],
             "rows": [
-              {
-                "n": "1234",
-                "count": "0"
-              },
-              {
-                "n": "123",
-                "count": "1"
-              }
+              [
+                "0",
+                "2",
+                "7",
+                "no"
+              ],
+              [
+                "1",
+                "7",
+                "2",
+                "yes"
+              ]
             ]
           },
-          "audio": "audio/dsa-01-count-digits/s11.wav",
-          "startSec": 250.3,
-          "durSec": 10.25
+          "audio": "audio/dsa-02-two-sum/s11.wav",
+          "startSec": 248.325,
+          "durSec": 9.45
         },
         {
           "id": "s12",
           "codeLine": 12,
           "showUpTo": 14,
-          "text": "Pass two: n is 12, count is 2. Pass three: n is 1, count is 3. Pass four: n is 0, count is 4. Now zero is not greater than zero, so the loop stops.",
+          "text": "Two plus seven is nine, so the answer is zero and one. The loop stopped early, so eleven and fifteen were never checked. It only looked at two numbers, which is far less work than checking every pair.",
           "visual": {
-            "type": "trace",
+            "type": "table",
+            "headers": [
+              "i",
+              "nums[i]",
+              "need",
+              "seen?"
+            ],
             "rows": [
-              {
-                "n": "1234",
-                "count": "0"
-              },
-              {
-                "n": "123",
-                "count": "1"
-              },
-              {
-                "n": "12",
-                "count": "2"
-              },
-              {
-                "n": "1",
-                "count": "3"
-              },
-              {
-                "n": "0",
-                "count": "4"
-              }
+              [
+                "0",
+                "2",
+                "7",
+                "no"
+              ],
+              [
+                "1",
+                "7",
+                "2",
+                "yes"
+              ]
             ]
           },
-          "audio": "audio/dsa-01-count-digits/s12.wav",
-          "startSec": 260.9,
-          "durSec": 12.325
+          "audio": "audio/dsa-02-two-sum/s12.wav",
+          "startSec": 258.125,
+          "durSec": 13.0
         },
         {
           "id": "s13",
           "codeLine": 12,
           "showUpTo": 14,
-          "text": "Line twelve returns four. 1234 has four digits, so it is right. Now we test it. We call the method with a few inputs and compare each answer with the expected one.",
+          "text": "Now we test it with three inputs. Each check compares the answer with the one we expect. The third case shows that the same value twice works, because we look up before we store. An assert that fails stops the program at once, so a bug cannot hide.",
           "visual": {
             "type": "asserts",
             "checks": [
               {
-                "expr": "countDigits(12345)",
-                "want": "5"
+                "expr": "twoSum([2,7,11,15], 9)",
+                "want": "[0, 1]"
               },
               {
-                "expr": "countDigits(0)",
-                "want": "1"
+                "expr": "twoSum([3,2,4], 6)",
+                "want": "[1, 2]"
               },
               {
-                "expr": "countDigits(-7)",
-                "want": "1"
+                "expr": "twoSum([3,3], 6)",
+                "want": "[0, 1]"
               }
             ]
           },
-          "audio": "audio/dsa-01-count-digits/s13.wav",
-          "startSec": 273.575,
-          "durSec": 11.95
+          "audio": "audio/dsa-02-two-sum/s13.wav",
+          "startSec": 271.475,
+          "durSec": 16.3
         },
         {
           "id": "s14",
           "codeLine": 12,
           "showUpTo": 14,
-          "text": "Complexity. The loop runs once per digit, so the time grows with the number of digits, about log base ten of n. This version keeps only n and count, so the space stays constant however big the number is.",
+          "text": "Complexity. One pass over the list, and each map lookup takes about one step, so the time is order n. The map holds up to n numbers, so the space is also order n. The brute force was order n squared.",
           "visual": {
             "type": "bullets",
             "heading": "Complexity",
             "items": [
-              "Time: one pass per digit, about log10 n",
-              "Space: O(1), two variables"
+              "Time: O(n), one pass",
+              "Space: O(n), the map",
+              "Brute force was O(n squared)"
             ]
           },
-          "audio": "audio/dsa-01-count-digits/s14.wav",
-          "startSec": 285.875,
-          "durSec": 13.925
+          "audio": "audio/dsa-02-two-sum/s14.wav",
+          "startSec": 288.125,
+          "durSec": 13.725
         }
       ]
     },
@@ -396,47 +402,47 @@
       "segments": [
         {
           "id": "r01",
-          "text": "Quick recap. The problem: count the digits of a number. The idea: integer division by ten removes the last digit, so we count the divisions until we reach zero.",
+          "text": "Quick recap. The problem: find two numbers that add up to the target. The idea: for each number, look for the target minus that number in a map of numbers already seen.",
           "visual": {
             "type": "takeaway",
-            "big": "Divide by 10 and count",
-            "sub": "Count digits, step 1.4"
+            "big": "Look up, then store",
+            "sub": "Two Sum, LeetCode 1"
           },
-          "audio": "audio/dsa-01-count-digits/r01.wav",
-          "startSec": 300.15,
-          "durSec": 11.175
+          "audio": "audio/dsa-02-two-sum/r01.wav",
+          "startSec": 302.2,
+          "durSec": 11.325
         },
         {
           "id": "r02",
-          "text": "The Java code: take the absolute value, treat zero as one digit, loop while n is greater than zero, divide by ten and count, then return the count.",
+          "text": "The code in four steps: make an empty map, look up the need, return if it is found, and otherwise store the number.",
           "visual": {
             "type": "bullets",
             "heading": "The code in four steps",
             "items": [
-              "Math.abs(n)",
-              "Zero returns one",
-              "While n > 0: n = n / 10, count++",
-              "Return count"
+              "Make an empty map",
+              "Look up target minus x",
+              "Found: return both indices",
+              "Not found: store x and i"
             ]
           },
-          "audio": "audio/dsa-01-count-digits/r02.wav",
-          "startSec": 311.675,
-          "durSec": 10.4
+          "audio": "audio/dsa-02-two-sum/r02.wav",
+          "startSec": 313.875,
+          "durSec": 7.45
         },
         {
           "id": "r03",
-          "text": "The takeaway: peel digits off with integer division. The same trick powers reversing a number, the next problem on the sheet.",
+          "text": "The takeaway: a hash map turns a search into a lookup. Try writing it yourself before you watch again. If this helped, leave a comment with the problem you want next.",
           "visual": {
             "type": "takeaway",
-            "big": "Peel digits with / 10",
-            "sub": "Next: reverse a number"
+            "big": "Search becomes lookup",
+            "sub": "Use a hash map"
           },
-          "audio": "audio/dsa-01-count-digits/r03.wav",
-          "startSec": 322.425,
-          "durSec": 8.425
+          "audio": "audio/dsa-02-two-sum/r03.wav",
+          "startSec": 321.675,
+          "durSec": 10.9
         }
       ]
     }
   ],
-  "totalSec": 330.85
+  "totalSec": 332.575
 }

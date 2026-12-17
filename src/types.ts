@@ -8,7 +8,9 @@ export type Visual =
   | { type: "bullets"; heading: string; items: string[] }
   | { type: "takeaway"; big: string; sub: string }
   | { type: "trace"; rows: { n: string; count: string }[] }
-  | { type: "asserts"; checks: { expr: string; want: string }[] };
+  | { type: "asserts"; checks: { expr: string; want: string }[] }
+  | { type: "array"; values: number[]; picked?: number[] }
+  | { type: "table"; headers: string[]; rows: string[][] };
 
 export type Segment = {
   id: string;

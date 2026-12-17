@@ -138,6 +138,47 @@ export const VisualView: React.FC<{ visual: Visual }> = ({ visual }) => {
         </div>
       );
 
+    case "array":
+      return (
+        <Center>
+          <div style={{ display: "flex", gap: 24 }}>
+            {visual.values.map((v, i) => {
+              const s = enter(f, i * 8, 12);
+              const on = (visual.picked ?? []).includes(i);
+              return (
+                <div key={i} style={{ textAlign: "center", opacity: s, transform: `translateY(${(1 - s) * 30}px)` }}>
+                  <div style={{ width: 150, height: 150, borderRadius: 18, border: `3px solid ${on ? theme.bad : theme.accent}`, background: on ? "rgba(232,112,74,0.15)" : theme.accentSoft, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: theme.mono, fontSize: 72, fontWeight: 700 }}>
+                    {v}
+                  </div>
+                  <div style={{ marginTop: 14, fontSize: 30, color: theme.grey, fontFamily: theme.mono }}>{i}</div>
+                </div>
+              );
+            })}
+          </div>
+        </Center>
+      );
+
+    case "table":
+      return (
+        <div style={{ width: "100%", fontFamily: theme.mono, fontSize: 40 }}>
+          <div style={{ display: "flex", color: theme.grey, fontSize: 30, paddingBottom: 12, borderBottom: `2px solid ${theme.panelEdge}` }}>
+            {visual.headers.map((h, i) => (
+              <div key={i} style={{ flex: 1 }}>{h}</div>
+            ))}
+          </div>
+          {visual.rows.map((r, i) => {
+            const last = i === visual.rows.length - 1;
+            return (
+              <div key={i} style={{ display: "flex", padding: "12px 12px", marginTop: 8, borderRadius: 12, background: last ? theme.accentSoft : "transparent", border: last ? `2px solid ${theme.accent}` : "2px solid transparent", opacity: enter(f, i * 6, 10) }}>
+                {r.map((cell, j) => (
+                  <div key={j} style={{ flex: 1, fontWeight: last ? 700 : 400, color: last ? theme.accent : theme.text }}>{cell}</div>
+                ))}
+              </div>
+            );
+          })}
+        </div>
+      );
+
     case "asserts":
       return (
         <div style={{ width: "100%" }}>
