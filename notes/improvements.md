@@ -13,6 +13,12 @@ Read the open items before every new episode. Add 2-3 concrete items after every
 - The Solve layout now has a file tab and indent guides. Check on the first real viewing that the tab does not crowd the code panel.
 - Background: the craft floor allows textures only from the subject's world, so there is no decorative grid. If a stronger background is wanted, it has to come from the subject (for example, a faint line-number gutter), not from a generic pattern.
 
+## Done (Dec 18, batch 4)
+- dsa-05 Binary Search (LeetCode 704) and dsa-06 Maximum Subarray (LeetCode 53) added. Both pass the check and QA frames.
+- Fixed: bullets visual had a fixed 1100 px width, so in the solve panel the Complexity block overflowed over the code. Now capped at the panel width. dsa-03 to dsa-06 re-rendered.
+- Lesson: keep solve-panel bullet items short (under about 20 characters) so they fit the 760 px panel.
+- Open: dsa-01 and dsa-02 do not have this fix or the file tab in their videos. Not re-rendered, as asked.
+
 ## Done (Dec 17, batch 3)
 - dsa-03 Valid Parentheses (LeetCode 20): teaching order now starts with a failing approach (counting), then the fix (a stack). Dry run traces a crossed input that counting misses.
 - dsa-04 Reverse Linked List (LeetCode 206): concept uses a linked list visual, and a three-pointer table for the first pass. Dry run shows each pass as a row.

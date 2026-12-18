@@ -3,6 +3,8 @@
   "problems": [
     { "n": 1, "name": "Two Sum", "episode": "dsa-02-two-sum", "status": "done", "topic": "hash map" },
     { "n": 20, "name": "Valid Parentheses", "episode": "dsa-03-valid-parentheses", "status": "done", "topic": "stack" },
-    { "n": 206, "name": "Reverse Linked List", "episode": "dsa-04-reverse-linked-list", "status": "done", "topic": "linked list pointers" }
+    { "n": 206, "name": "Reverse Linked List", "episode": "dsa-04-reverse-linked-list", "status": "done", "topic": "linked list pointers" },
+    { "n": 704, "name": "Binary Search", "episode": "dsa-05-binary-search", "status": "done", "topic": "binary search" },
+    { "n": 53, "name": "Maximum Subarray", "episode": "dsa-06-maximum-subarray", "status": "done", "topic": "running sums" }
   ]
 }

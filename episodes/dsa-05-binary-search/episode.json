@@ -1,0 +1,196 @@
+{
+  "id": "dsa-05-binary-search",
+  "title": "Binary Search in Java: cut the range in half (LeetCode 704)",
+  "problem": {
+    "name": "Binary Search",
+    "sheet": "LeetCode (problem 704)",
+    "step": "LeetCode 704",
+    "statement": "Given a sorted array and a target, return the index of the target, or minus one if it is not in the array.",
+    "examples": ["-1, 0, 3, 5, 9, 12 with target 9 -> 4", "same array with target 2 -> -1"],
+    "source": "https://leetcode.com/problems/binary-search/"
+  },
+  "metadata": {
+    "title": "Binary Search in Java: cut the range in half (LeetCode 704)",
+    "description": "Scanning a sorted array one value at a time wastes work. Binary search checks the middle, then throws away half. We see why it works, trace a real search, write the Java line by line, and test it.\n\nProblem: Binary Search, LeetCode 704. https://leetcode.com/problems/binary-search/\n\nThe narration is an AI-generated voice.",
+    "tags": ["java", "leetcode", "binary search", "sorted array", "coding interview", "algorithms"]
+  },
+  "thumbnail": {
+    "big": ["BINARY", "SEARCH"],
+    "sub": "Halve it every step",
+    "code": ["left = mid+1", "right = mid-1"]
+  },
+  "code": {
+    "language": "java",
+    "file": "Solution.java",
+    "lines": [
+      "class Solution {",
+      "    public int search(int[] nums, int target) {",
+      "        int left = 0;",
+      "        int right = nums.length - 1;",
+      "        while (left <= right) {",
+      "            int mid = left + (right - left) / 2;",
+      "            if (nums[mid] == target) return mid;",
+      "            else if (nums[mid] < target) left = mid + 1;",
+      "            else right = mid - 1;",
+      "        }",
+      "        return -1;",
+      "    }",
+      "}"
+    ]
+  },
+  "voice": { "name": "am_michael", "speed": 1.1 },
+  "sections": [
+    {
+      "kind": "concept",
+      "title": "The idea",
+      "segments": [
+        {
+          "id": "c01",
+          "text": "This is the question that teaches you to split a problem in half. You get a sorted array and a target number. Return the target's index, or minus one if it is not there. This is LeetCode problem 704, and it appears in almost every first round of interviews.",
+          "visual": { "type": "title", "title": "Binary Search", "sub": "LeetCode problem 704" }
+        },
+        {
+          "id": "c02",
+          "text": "Here is a sorted array of six values. We want nine. The honest first idea is to check each value from the left, one at a time. That works, but it ignores the most useful fact we have: the array is sorted.",
+          "visual": { "type": "array", "values": [-1, 0, 3, 5, 9, 12] }
+        },
+        {
+          "id": "c03",
+          "text": "Linear search checks values one by one. With six values, that is up to six checks. With a million values, it is up to a million checks. But the time grows with the size of the array, and that is the problem we want to beat.",
+          "visual": { "type": "bullets", "heading": "Linear search", "items": ["Check each value in turn", "Six values: up to six checks", "A million values: up to a million checks"] }
+        },
+        {
+          "id": "c04",
+          "text": "Here is the trick. Look at the middle value. If it is the target, we are done. If the target is bigger, every value on the left is smaller too, so we throw the whole left half away. If the target is smaller, we throw away the right half.",
+          "visual": { "type": "bullets", "heading": "The sorted trick", "items": ["Look at the middle value", "Target bigger: drop the left half", "Target smaller: drop the right half"] }
+        },
+        {
+          "id": "c05",
+          "text": "Here is the first look. The middle of six values is the third one, which is three. Three is smaller than nine, so the target must be to the right. The whole left half is gone in one check.",
+          "visual": { "type": "array", "values": [-1, 0, 3, 5, 9, 12], "picked": [2] }
+        },
+        {
+          "id": "c06",
+          "text": "Why is this so fast? Each look throws away half of what is left. Twelve values take about four looks. A million values take about twenty looks. Each step halves the work, so the number of steps grows very slowly.",
+          "visual": { "type": "bullets", "heading": "Why it is fast", "items": ["12 values: about 4 looks", "1,000,000 values: about 20 looks", "Each look halves what is left"] }
+        },
+        {
+          "id": "c07",
+          "text": "Two edge cases. An empty array has nothing to find, so the answer is minus one. And when only one value is left, we still have to check it, because it might be the target. So the loop must keep going while the range is not empty.",
+          "visual": { "type": "bullets", "heading": "Two edge cases", "items": ["Empty array: return minus one", "One value left: still check it", "Keep looping while the range is not empty"] }
+        },
+        {
+          "id": "c08",
+          "text": "The plan: keep two ends, left and right. Look at the middle. Compare it with the target. Move the end that is on the wrong side past the middle. When the ends cross, the target is not there. Next, we write the Java line by line, and I explain what each line does and why.",
+          "visual": { "type": "bullets", "heading": "The plan", "items": ["Two ends: left and right", "Check the middle, compare", "Move one end past the middle", "Ends cross: not found"] }
+        }
+      ]
+    },
+    {
+      "kind": "solve",
+      "title": "Writing the solution",
+      "segments": [
+        {
+          "id": "s01",
+          "codeLine": 1,
+          "showUpTo": 2,
+          "text": "Start with the class, the wrapper LeetCode expects. The method takes nums, the sorted array, and target, the number we want. It returns an int: the index of the target, or minus one if the target is missing."
+        },
+        {
+          "id": "s02",
+          "codeLine": 3,
+          "text": "left is the first index we might still need. It starts at zero, the first position. Everything before left has already been ruled out."
+        },
+        {
+          "id": "s03",
+          "codeLine": 4,
+          "text": "right is the last index we might still need. nums dot length is the count of values, so minus one gives the last index. Together, left and right mark the range we still search."
+        },
+        {
+          "id": "s04",
+          "codeLine": 5,
+          "text": "The while loop runs while the range is not empty. Notice it uses less than or equal, not less than. That way a range of exactly one value still gets checked. Using less than is a very common bug. Think of a dictionary: the word is either on this page, or it is not in the book at all."
+        },
+        {
+          "id": "s05",
+          "codeLine": 6,
+          "text": "mid is the middle index. We write it as left plus right minus left, divided by two, not as left plus right, divided by two. Adding first can overflow an int on a very large array, so this form is the safe one."
+        },
+        {
+          "id": "s06",
+          "codeLine": 7,
+          "text": "Now compare. If the middle value equals the target, we found it. Return its index straight away, and the loop stops. A match is the only way to stop early. Otherwise the loop keeps halving until the range is empty."
+        },
+        {
+          "id": "s07",
+          "codeLine": 8,
+          "text": "If the middle value is smaller than the target, the target must be on the right. So we move left to mid plus one. That throws away the left half, including mid itself, because we just checked it."
+        },
+        {
+          "id": "s08",
+          "codeLine": 9,
+          "showUpTo": 10,
+          "text": "Otherwise, the middle value is bigger than the target, so the target must be on the left. We move right to mid minus one. The closing brace on line ten ends the loop."
+        },
+        {
+          "id": "s09",
+          "codeLine": 11,
+          "showUpTo": 13,
+          "text": "If the loop ends with an empty range, the target is not in the array, so we return minus one. The last lines close the method and the class."
+        },
+        {
+          "id": "s10",
+          "codeLine": 11,
+          "showUpTo": 13,
+          "text": "Dry run, looking for nine in minus one, zero, three, five, nine, twelve. Start: left is zero, right is five, so mid is two. The value there is three. That is smaller than nine, so left moves to three. Notice that the left half, zero, one and two, is never looked at again. That is the whole saving.",
+          "visual": { "type": "table", "headers": ["left", "right", "mid", "value"], "rows": [["0", "5", "2", "3"]] }
+        },
+        {
+          "id": "s11",
+          "codeLine": 11,
+          "showUpTo": 13,
+          "text": "Next pass: left is three and right is five, so mid is four. The value there is nine, which equals the target. We return four, and the search is done in two looks.",
+          "visual": { "type": "table", "headers": ["left", "right", "mid", "value"], "rows": [["0", "5", "2", "3"], ["3", "5", "4", "9"]] }
+        },
+        {
+          "id": "s12",
+          "codeLine": 11,
+          "showUpTo": 13,
+          "text": "Now we test. Nine is at index four, so the answer is four. Two is not in the array, so the answer is minus one. Together, these cover both results the function can return.",
+          "visual": { "type": "asserts", "checks": [
+            { "expr": "search(nums, 9)", "want": "4" },
+            { "expr": "search(nums, 2)", "want": "-1" }
+          ] }
+        },
+        {
+          "id": "s13",
+          "codeLine": 11,
+          "showUpTo": 13,
+          "text": "Complexity. Each look cuts the range in half, so the number of looks grows with the logarithm of n. Time is O of log n. We keep only three integers, so the extra space is O of one.",
+          "visual": { "type": "bullets", "heading": "Complexity", "items": ["Time: O(log n)", "Space: O(1)"] }
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "title": "Recap",
+      "segments": [
+        {
+          "id": "r01",
+          "text": "Quick recap. The problem: find a target in a sorted array. Scanning is correct but slow. Binary search checks the middle and throws away the half that cannot hold the target.",
+          "visual": { "type": "takeaway", "big": "Halve the range", "sub": "Binary search, LeetCode 704" }
+        },
+        {
+          "id": "r02",
+          "text": "The loop in four steps: find the middle without overflow, compare it with the target, return the index if it matches, and otherwise move left or right past the middle.",
+          "visual": { "type": "bullets", "heading": "The loop in four steps", "items": ["Find the middle, safely", "Compare with the target", "Match: return its index", "Otherwise move left or right"] }
+        },
+        {
+          "id": "r03",
+          "text": "The takeaway: whenever the data is sorted, ask whether you can halve the search. If this helped, comment the problem you want next.",
+          "visual": { "type": "takeaway", "big": "Sorted plus halving", "sub": "Look at the middle, then cut" }
+        }
+      ]
+    }
+  ]
+}

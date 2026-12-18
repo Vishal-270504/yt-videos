@@ -92,7 +92,7 @@ export const VisualView: React.FC<{ visual: Visual }> = ({ visual }) => {
     case "bullets":
       return (
         <Center>
-          <div style={{ width: 1100 }}>
+          <div style={{ width: "min(1100px, 100%)" }}>
             <div style={{ fontSize: 68, fontWeight: 900, marginBottom: 40, opacity: enter(f, 0) }}>{visual.heading}</div>
             {visual.items.map((item, i) => {
               const s = enter(f, 10 + i * 24, 14);

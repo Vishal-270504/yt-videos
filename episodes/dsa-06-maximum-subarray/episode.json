@@ -1,0 +1,199 @@
+{
+  "id": "dsa-06-maximum-subarray",
+  "title": "Maximum Subarray in Java: keep it or restart (LeetCode 53)",
+  "problem": {
+    "name": "Maximum Subarray",
+    "sheet": "LeetCode (problem 53)",
+    "step": "LeetCode 53",
+    "statement": "Given an array of numbers, find the contiguous run with the largest sum, and return that sum.",
+    "examples": ["-2, 1, -3, 4, -1, 2, 1, -5, 4 -> 6", "5 -> 5"],
+    "source": "https://leetcode.com/problems/maximum-subarray/"
+  },
+  "metadata": {
+    "title": "Maximum Subarray in Java: keep it or restart (LeetCode 53)",
+    "description": "Trying every run is slow, and starting the sum at zero breaks on negative numbers. We see the one question that solves it in a single pass: keep the run, or restart at this number? We trace a full example, write the Java line by line, and test it.\n\nProblem: Maximum Subarray, LeetCode 53. https://leetcode.com/problems/maximum-subarray/\n\nThe narration is an AI-generated voice.",
+    "tags": ["java", "leetcode", "maximum subarray", "kadane", "dynamic programming", "coding interview"]
+  },
+  "thumbnail": {
+    "big": ["MAX", "SUBARRAY"],
+    "sub": "Keep it or restart",
+    "code": ["cur + x", "best = max"]
+  },
+  "code": {
+    "language": "java",
+    "file": "Solution.java",
+    "lines": [
+      "class Solution {",
+      "    public int maxSubArray(int[] nums) {",
+      "        int best = nums[0];",
+      "        int current = nums[0];",
+      "        for (int i = 1; i < nums.length; i++) {",
+      "            current = Math.max(nums[i], current + nums[i]);",
+      "            best = Math.max(best, current);",
+      "        }",
+      "        return best;",
+      "    }",
+      "}"
+    ]
+  },
+  "voice": { "name": "am_michael", "speed": 1.1 },
+  "sections": [
+    {
+      "kind": "concept",
+      "title": "The idea",
+      "segments": [
+        {
+          "id": "c01",
+          "text": "You get a list of numbers, some positive and some negative. Find the run of neighbours whose sum is the biggest. This is LeetCode problem 53. It is a classic interview question, and it has a famous one pass solution that is easy to explain once you see it.",
+          "visual": { "type": "title", "title": "Maximum Subarray", "sub": "LeetCode problem 53" }
+        },
+        {
+          "id": "c02",
+          "text": "Here is a list. The best run is the four, minus one, two, one. It adds to six, and no other run beats it. The run has to be neighbours, so we cannot skip the minus one in the middle.",
+          "visual": { "type": "array", "values": [-2, 1, -3, 4, -1, 2, 1, -5, 4], "picked": [3, 4, 5, 6] }
+        },
+        {
+          "id": "c03",
+          "text": "The first idea is to try every run. Check the sum of every start and every end. That is two loops, so the work grows very fast with the list. Students also often start the sum at zero. That breaks as soon as every number is negative, because zero is then bigger than any run.",
+          "visual": { "type": "bullets", "heading": "Where students go wrong", "items": ["Trying every run: too slow", "Starting the sum at zero: wrong when all numbers are negative"] }
+        },
+        {
+          "id": "c04",
+          "text": "The key question is one question, asked at each number. Is it better to start a new run here, or to keep adding to the run before? If the run so far has become negative, it only drags the next number down. So we throw it away and start again.",
+          "visual": { "type": "bullets", "heading": "The key question", "items": ["Start fresh at this number", "Or extend the run before it", "Keep whichever sum is bigger"] }
+        },
+        {
+          "id": "c05",
+          "text": "We carry two numbers while we walk left to right. current is the best run that ends at the current position. best is the best run we have seen anywhere so far. The answer is always best, because the best run can end at any position. Both numbers are updated at every step, so both are always ready to use.",
+          "visual": { "type": "bullets", "heading": "Two numbers", "items": ["current: best run ending here", "best: best run seen anywhere"] }
+        },
+        {
+          "id": "c06",
+          "text": "Two edge cases. A list with one number is its own answer. A list of only negative numbers has an answer that is the least negative number, not zero. That is why we start both numbers at the first value, not at zero.",
+          "visual": { "type": "bullets", "heading": "Two edge cases", "items": ["One number: it is the answer", "All negative: the least negative number", "Start both at the first value"] }
+        },
+        {
+          "id": "c07",
+          "text": "The plan: walk the list once. At each number, pick the bigger of starting fresh and extending the run. Record the best sum so far. At the end, return best. Next, we write the Java line by line, and I explain what each line does and why.",
+          "visual": { "type": "bullets", "heading": "The plan", "items": ["One pass, left to right", "Pick: start fresh or extend", "Record the best", "Return best"] }
+        }
+      ]
+    },
+    {
+      "kind": "solve",
+      "title": "Writing the solution",
+      "segments": [
+        {
+          "id": "s01",
+          "codeLine": 1,
+          "showUpTo": 2,
+          "text": "Start with the class, the wrapper LeetCode expects. The method takes nums, the list of numbers, and returns one int: the biggest sum we can make from a run of neighbours."
+        },
+        {
+          "id": "s02",
+          "codeLine": 3,
+          "text": "best starts at the first number, not at zero. If every number is negative, the answer is the least negative one. Starting at zero would give the wrong answer."
+        },
+        {
+          "id": "s03",
+          "codeLine": 4,
+          "text": "current is the best run that ends at the current position. It also starts at the first number, because the run so far is just that one number."
+        },
+        {
+          "id": "s04",
+          "codeLine": 5,
+          "text": "The loop starts at index one, because index zero is already in both numbers. It walks left to right once, and i is the position we are looking at. Each pass does the same small job, so the code stays simple to follow."
+        },
+        {
+          "id": "s05",
+          "codeLine": 6,
+          "text": "This is the key line. Either start a new run at this number, or extend the run before it by adding this number. Math dot max keeps the bigger of the two sums. If the run so far is negative, adding this number only makes it worse, so starting fresh wins."
+        },
+        {
+          "id": "s06",
+          "codeLine": 7,
+          "text": "Now record the answer so far. best keeps the bigger of itself and current, because the best run might end at this position."
+        },
+        {
+          "id": "s07",
+          "codeLine": 7,
+          "showUpTo": 8,
+          "text": "The closing brace on line eight ends the loop. We never look back, because current already carries everything useful from the left."
+        },
+        {
+          "id": "s08",
+          "codeLine": 9,
+          "showUpTo": 10,
+          "text": "After the loop, best holds the answer, because the best run could end at any position. We need a second number for exactly this reason. We return it. Line ten closes the method."
+        },
+        {
+          "id": "s09",
+          "codeLine": 9,
+          "showUpTo": 11,
+          "text": "Dry run on minus two, one, minus three, four, minus one, two, one, minus five, four. Start: current and best are both minus two. Then position one, the value one, starts fresh and beats minus one, so both become one.",
+          "visual": { "type": "table", "headers": ["i", "value", "current", "best"], "rows": [["0", "-2", "-2", "-2"], ["1", "1", "1", "1"], ["2", "-3", "-2", "1"]] }
+        },
+        {
+          "id": "s10",
+          "codeLine": 9,
+          "showUpTo": 11,
+          "text": "Position three is four. Starting fresh gives four, and extending gives minus two plus four, which is two. Four wins, so current and best become four. Position four, minus one, extends the run to three, and best stays four.",
+          "visual": { "type": "table", "headers": ["i", "value", "current", "best"], "rows": [["0", "-2", "-2", "-2"], ["1", "1", "1", "1"], ["2", "-3", "-2", "1"], ["3", "4", "4", "4"], ["4", "-1", "3", "4"]] }
+        },
+        {
+          "id": "s11",
+          "codeLine": 9,
+          "showUpTo": 11,
+          "text": "Positions five and six: two extends the run to five, and one extends it to six. Best becomes six. From here on, best only changes if a later run beats six. That six is a fact we keep, no matter what comes next.",
+          "visual": { "type": "table", "headers": ["i", "value", "current", "best"], "rows": [["3", "4", "4", "4"], ["4", "-1", "3", "4"], ["5", "2", "5", "5"], ["6", "1", "6", "6"]] }
+        },
+        {
+          "id": "s12",
+          "codeLine": 9,
+          "showUpTo": 11,
+          "text": "Last two positions. Minus five extends the run to one, which beats starting fresh at minus five. Four extends it to five, which is less than six, so best stays six. The answer is six.",
+          "visual": { "type": "table", "headers": ["i", "value", "current", "best"], "rows": [["6", "1", "6", "6"], ["7", "-5", "1", "6"], ["8", "4", "5", "6"]] }
+        },
+        {
+          "id": "s13",
+          "codeLine": 9,
+          "showUpTo": 11,
+          "text": "Now we test. The example list gives six. A list of only negatives gives the least negative number. A single number gives itself. These are the three cases we planned for. Run these three yourself after you type the code, before you trust it.",
+          "visual": { "type": "asserts", "checks": [
+            { "expr": "maxSubArray(-2, 1, -3, 4, -1, 2, 1, -5, 4)", "want": "6" },
+            { "expr": "maxSubArray(-3, -1, -2)", "want": "-1" },
+            { "expr": "maxSubArray(5)", "want": "5" }
+          ] }
+        },
+        {
+          "id": "s14",
+          "codeLine": 9,
+          "showUpTo": 11,
+          "text": "Complexity. One pass over the list, so time is O of n. We keep only two running numbers, so the extra space is O of one.",
+          "visual": { "type": "bullets", "heading": "Complexity", "items": ["Time: O(n), one pass", "Space: O(1), two numbers"] }
+        }
+      ]
+    },
+    {
+      "kind": "recap",
+      "title": "Recap",
+      "segments": [
+        {
+          "id": "r01",
+          "text": "Quick recap. The problem: find the run with the biggest sum. One question at each number solves it: keep the run, or restart here?",
+          "visual": { "type": "takeaway", "big": "Keep it or restart", "sub": "Maximum subarray, LeetCode 53" }
+        },
+        {
+          "id": "r02",
+          "text": "The loop in three steps: pick the bigger of starting fresh and extending the run, record the best sum so far, and return best when the loop ends.",
+          "visual": { "type": "bullets", "heading": "The loop in three steps", "items": ["Pick: start fresh or extend", "Record the best sum", "Return best at the end"] }
+        },
+        {
+          "id": "r03",
+          "text": "The takeaway: when a running total turns negative, it only hurts the next step. Drop it and move on. If this helped, comment the problem you want next.",
+          "visual": { "type": "takeaway", "big": "One pass, keep the best", "sub": "Running sums, LeetCode 53" }
+        }
+      ]
+    }
+  ]
+}
